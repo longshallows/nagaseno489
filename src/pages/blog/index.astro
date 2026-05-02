@@ -8,11 +8,11 @@ import { listPosts } from "../../notion";
 const { database, totalPages, currentPage, posts } = await listPosts(1);
 ---
 
-<Layout>
+<Layout title="余白" description="仕事、趣味、日常、その他の記録です。">
   <main class="py-12 lg:py-20">
     <article class="max-w-6xl mx-auto px-3">
       <header class="text-center mb-6">
-        <h1 class:list={["mb-4 text-3xl title", config.index?.titleClasses]}>
+        <h1 class:list={["mb-4 text-xl title", config.index?.titleClasses]}>
           余白
         </h1>
         <p class="mx-auto max-w-xl">仕事、趣味、日常、その他の記録です。</p>

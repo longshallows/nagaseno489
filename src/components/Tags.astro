@@ -11,11 +11,11 @@ const { tags, base = "" } = Astro.props;
 
 {
   tags.length === 0 ? null : (
-    <section class="flex space-x-2 pt-6">
+    <section class="flex flex-wrap justify-center space-x-2 pt-6">
       {tags.map((tag) => (
         <a
           href={`${base}/blog/tags/${tag.name}/`}
-          class="px-2.5 py-0.5 rounded border border-black hover:underline"
+          class="px-2.5 py-0.5 rounded border border-blue-900 text-blue-900 hover:underline"
         >
           {tag.name}
         </a>

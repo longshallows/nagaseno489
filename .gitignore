@@ -23,3 +23,7 @@ pnpm-debug.log*
 # astrotion
 public/static
 .vscode/settings.json
+
+# personal notes
+CLAUDE.md
+DESIGN.md

@@ -13,7 +13,7 @@ const config: Config = {
   },
 
   footer: {
-    content: "©︎ 2026 Yasuyuki Nagase All rights reserved.",
+    content: "©︎ 2026- Yasuyuki Nagase All rights reserved.",
   },
 
   // Google Fonts

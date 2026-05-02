@@ -17,7 +17,11 @@ const { title } = Astro.props;
   >
     <a
       href={getUrl("/")}
-      class:list={["text-2xl title", config.nav?.titleClasses]}>{title}</a
+      class:list={["text-2xl title", config.nav?.titleClasses]}
+      ><div class="flex items-center gap-1">
+        <img src="/favicon.ico" alt="ナガセイラスト" width="32" height="32" />
+        {title}
+      </div></a
     >
     <div class="flex gap-4 text-xl font-medium">
       <a href={getUrl("/blog/")} class="text-sm hover:underline">余白</a>

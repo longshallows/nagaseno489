@@ -50,6 +50,7 @@ const { database, post, html } = await getPost(slug);
         ]}
       >
         <div class="markdown" set:html={html} />
+        <hr class="mt-12 border-t border-gray-300" />
         <Tags tags={post.tags} />
         <PostFooter post={post} database={database} />
       </section>
@@ -62,7 +63,7 @@ const { database, post, html } = await getPost(slug);
 <style
   define:vars={{
     titleFontFamily: config.index?.titleFontFamily || "inherit",
-    postFfontFamily: config.post?.fontFamily || "inherit",
+    postFontFamily: config.post?.fontFamily || "inherit",
   }}
 >
   .title {

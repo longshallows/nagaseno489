@@ -4,5 +4,12 @@ import type { Database, Post } from "notiondown";
 export type Props = {
   database: Database;
   post: Post;
+  base?: string;
 };
+
+const { base = "" } = Astro.props;
 ---
+
+<a href={`${base}/blog/`}
+  ><p class="mt-8 text-center text-gray-700 hover:underline">余白</p>
+</a>

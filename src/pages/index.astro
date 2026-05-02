@@ -1,39 +1,495 @@
 ---
-import Pagination from "../components/Pagination.astro";
-import PostList from "../components/PostList.astro";
-import config from "../config";
 import Layout from "../layouts/Layout.astro";
 import { listPosts } from "../notion";
 
-const { database, totalPages, currentPage, posts } = await listPosts(1);
+const { database } = await listPosts(1);
 ---
 
 <Layout>
-  <main class="py-12 lg:py-20">
-    <article class="max-w-6xl mx-auto px-3">
-      <header class="text-center mb-6">
-        <!--
-        <h1 class:list={["mb-4 text-3xl title", config.index?.titleClasses]}>
-          {database.title}
-        </h1>
-        <p class="mx-auto max-w-xl">
-          {database.description}
+  <section class="bg-white pt-24 pb-20 text-center">
+    <div class="mx-auto max-w-[960px] px-8">
+      {
+        database.description && (
+          <p class="mx-auto mb-24 max-w-[520px] text-xl leading-[1.4] font-semibold tracking-[-0.125px] text-(--color-text-secondary)">
+            {database.description}
+          </p>
+        )
+      }
+      <div class="mx-auto flex w-fit flex-col items-stretch">
+        <nav
+          class="flex flex-wrap justify-center gap-5"
+          aria-label="ページ内ナビゲーション"
+        >
+          <a href="#past" class="anchor-pill">過去</a>
+          <a href="#present" class="anchor-pill">現在</a>
+          <a href="#future" class="anchor-pill">未来</a>
+          <a href="#connect" class="anchor-pill anchor-pill--muted">接続</a>
+        </nav>
+        <div class="scroll-arrow" aria-hidden="true">
+          <span class="arrow-line"></span>
+          <span class="arrow-tip"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="past" class="bg-[#f6f5f4] py-20">
+    <div class="mx-auto max-w-[960px] px-8">
+      <h2 class="section-heading">過去</h2>
+      <p class="mt-4 text-base leading-6 text-(--color-text-primary)">
+        富山県出身。高校卒業後4年間はプラントエンジニアとして勤務していたが、22歳のとき、大学進学を機に広島へ。昼はコーヒーショップや社会保険労務士事務所で働きながら、夜は大学で学ぶ日々を過ごす。
+      </p>
+      <p class="mt-4 text-base leading-6 text-(--color-text-primary)">
+        大学4年生のとき、コロナ禍に突入。急速に社会が変化するなかで自分自身のキャリアについて深く考え始めたことをきっかけに、キャリアコンサルタント資格を取得。
+      </p>
+      <p class="mt-4 text-base leading-6 text-(--color-text-primary)">
+        大学卒業を機にキャリアコンサルタントとしての活動を開始し、公的機関での就職支援業務に3年間従事。並行して大学生の就職支援業務にも携わる。相談業務を行う中で組織の集客に関する課題に注目し、WebやSNSを通じた広報領域に関心を持つ。
+      </p>
+      <p class="mt-4 text-base leading-6 text-(--color-text-primary)">
+        2024年より、自治体や企業の広報活動を支援する広報アドバイザー業務を開始。また、キャリアコンサルタントとしての業務領域も拡大し、セルフ・キャリアドックの制度設計や面談も対応開始。
+      </p>
+    </div>
+  </section>
+
+  <section id="present" class="bg-white py-20">
+    <div class="mx-auto max-w-[960px] px-8">
+      <h2 class="section-heading">現在</h2>
+      <p class="mt-4 text-base leading-6 text-(--color-text-primary)">
+        広報やキャリアコンサルティングなど、培ってきた複数の専門性を掛け合わせ、複数の領域で活動中。
+      </p>
+    </div>
+
+    <div
+      class="mx-auto mt-10 grid max-w-[960px] grid-cols-1 gap-6 px-8 sm:grid-cols-2"
+    >
+      <div class="card">
+        <h3
+          class="mb-2 text-lg leading-snug font-bold tracking-[-0.125px] text-(--color-text-primary)"
+        >
+          広報アドバイザー
+        </h3>
+        <p class="text-base leading-normal text-(--color-text-secondary)">
+          SNSの運用設計やコンテンツ企画・制作、プレスリリースの作成支援など。数字を読みながら戦略を考える工程が特に好きです。
         </p>
-        -->
-      </header>
-      <!--
-      <PostList posts={posts} />
-      <Pagination page={currentPage} pageCount={totalPages} />
-      -->
-    </article>
-  </main>
+      </div>
+      <div class="card">
+        <h3
+          class="mb-2 text-lg leading-snug font-bold tracking-[-0.125px] text-(--color-text-primary)"
+        >
+          キャリアコンサルタント
+        </h3>
+        <p class="text-base leading-normal text-(--color-text-secondary)">
+          就職・転職希望者との面談支援と、組織の採用・人材育成の設計サポートを担っています。国家資格キャリアコンサルタント。
+        </p>
+      </div>
+      <div class="card">
+        <h3
+          class="mb-2 text-lg leading-snug font-bold tracking-[-0.125px] text-(--color-text-primary)"
+        >
+          Web・動画制作者
+        </h3>
+        <p class="text-base leading-normal text-(--color-text-secondary)">
+          取材・インタビューを通じた記事制作を中心に、複数の媒体でライティングの仕事もしています。人の話を聞いて、文章にすることが好きです。
+        </p>
+      </div>
+      <div class="card">
+        <h3
+          class="mb-2 text-lg leading-snug font-bold tracking-[-0.125px] text-(--color-text-primary)"
+        >
+          バリスタ
+        </h3>
+        <p class="text-base leading-normal text-(--color-text-secondary)">
+          N=1
+          Coffee（エヌイチコーヒー）として、イベントや出張でコーヒーを提供しています。豆の選定から抽出まで、N=1のこだわりがあります。
+        </p>
+      </div>
+    </div>
+    <div class="mx-auto mt-12 max-w-[960px] px-8">
+      <h3
+        class="mt-8 text-xl leading-snug font-semibold tracking-[-0.125px] text-(--color-text-secondary)"
+      >
+        強みとしていること
+      </h3>
+      <ul class="mt-6 flex list-none flex-col gap-4 p-0 pl-4">
+        <li class="goal-item">データを読み、戦略に落とし込むこと</li>
+        <li class="goal-item">取材・インタビューと文章の制作</li>
+        <li class="goal-item">人の話をじっくり聞くこと</li>
+        <li class="goal-item">複数の立場や文脈を行き来しながら考えること</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="future" class="bg-[#f6f5f4] py-20">
+    <div class="mx-auto max-w-[960px] px-8">
+      <h2 class="section-heading">未来</h2>
+      <p class="mt-4 text-base leading-6 text-(--color-text-primary)">
+        決めていないことも多いけれど、なりたい方向感はいくつかあります。書いておくことで自分に課す、小さな約束。たまに眺めて、更新を確認します。
+      </p>
+      <ul class="mt-6 flex list-none flex-col gap-4 p-0 pl-4">
+        <li class="goal-item">プライベートキャンプ場を作って経営する。</li>
+        <li class="goal-item">
+          <div>
+            <p>実務能力の基礎固めとして、資格を取得する。</p>
+            <ul class="sub-list">
+              <li>中小企業診断士</li>
+              <li>上級ウェブ解析士</li>
+              <li>上級SNSマネージャー</li>
+              <li>上級ウェブ広告マネージャー</li>
+              <li>2級キャリアコンサルティング技能士</li>
+            </ul>
+          </div>
+        </li>
+        <li class="goal-item">京都芸術大学で美術をきちんと学ぶ。</li>
+        <li class="goal-item">MFA（芸術修士）を取得する。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="connect" class="bg-white pt-20 pb-8">
+    <div class="mx-auto max-w-[960px] px-8">
+      <h2 class="section-heading">接続</h2>
+      <p class="mt-4 text-base leading-6 text-(--color-text-primary)">
+        いろいろな場所に、いろいろな顔で存在しています。 ぜひ繋がってください。
+      </p>
+      <dl class="mt-10 flex flex-col">
+        <div
+          class="border-b border-black/10 py-5 first:border-t first:border-black/10"
+        >
+          <dt><a href="" class="social-name">X</a></dt>
+          <dd class="mt-1 text-sm leading-[1.43] text-(--color-text-secondary)">
+            隙あらば潜んでいます。ここ最近（2025–2026）はサンフレッチェに関するトピックをよくみていて、トルガイトルガイと呟いています。
+          </dd>
+        </div>
+        <div
+          class="border-b border-black/10 py-5 first:border-t first:border-black/10"
+        >
+          <dt><a href="" class="social-name">Instagram</a></dt>
+          <dd class="mt-1 text-sm leading-[1.43] text-(--color-text-secondary)">
+            カメラが好きなので日々更新したいと思いつつ、撮って満足してしまうことがほとんど。海外の洒落たリールを観るツールになっています。
+          </dd>
+        </div>
+        <div
+          class="border-b border-black/10 py-5 first:border-t first:border-black/10"
+        >
+          <dt><a href="" class="social-name">note</a></dt>
+          <dd class="mt-1 text-sm leading-[1.43] text-(--color-text-secondary)">
+            このサイトの余白に書くよりは真面目に、人に読まれることを想定して書いているつもりです。定期的に書けているかどうかは別の話。
+          </dd>
+        </div>
+        <div
+          class="border-b border-black/10 py-5 first:border-t first:border-black/10"
+        >
+          <dt><a href="" class="social-name">Facebook</a></dt>
+          <dd class="mt-1 text-sm leading-[1.43] text-(--color-text-secondary)">
+            学生時代からのつながりを中心に、地元の知人との連絡に使っています。投稿頻度は落ちていますが、メッセンジャーは割とよく使います。
+          </dd>
+        </div>
+        <div
+          class="border-b border-black/10 py-5 first:border-t first:border-black/10"
+        >
+          <dt><a href="" class="social-name">LinkedIn</a></dt>
+          <dd class="mt-1 text-sm leading-[1.43] text-(--color-text-secondary)">
+            経歴をまとめておく場所という位置づけです。コメントや投稿はほぼしませんが、ときどき確認しています。
+          </dd>
+        </div>
+      </dl>
+      <p
+        class="mt-12 text-center text-base leading-6 text-(--color-text-primary)"
+      >
+        仕事のご依頼やご質問などは、以下のメールアドレスからお気軽にご連絡ください。
+      </p>
+      <div class="mt-8 flex justify-center">
+        <a href="mailto:hello@longshallows.com" class="contact-btn"
+          >お問い合わせ</a
+        >
+      </div>
+    </div>
+  </section>
 </Layout>
-<style
-  define:vars={{
-    titleFontFamily: config.index?.titleFontFamily || "inherit",
-  }}
->
-  .title {
-    font-family: var(--titleFontFamily);
+
+<button id="scroll-top" aria-label="トップに戻る">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="18 15 12 9 6 15"></polyline>
+  </svg>
+</button>
+
+<script>
+  const btn = document.getElementById("scroll-top")!;
+  window.addEventListener("scroll", () => {
+    btn.classList.toggle("visible", window.scrollY > 300);
+  });
+  btn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+
+<style>
+  :root {
+    --color-text-primary: rgba(0, 0, 0, 0.95);
+    --color-text-secondary: #615d59;
+    --color-text-muted: #a39e98;
+    --color-bg-white: #ffffff;
+    --color-bg-warm: #f6f5f4;
+    --color-blue: #0075de;
+    --color-blue-hover: #005bab;
+    --color-blue-badge-bg: #f2f9ff;
+    --color-blue-badge-text: #097fe8;
+    --color-border: rgba(0, 0, 0, 0.1);
+    --shadow-card:
+      rgba(0, 0, 0, 0.04) 0px 4px 18px,
+      rgba(0, 0, 0, 0.027) 0px 2.025px 7.84688px,
+      rgba(0, 0, 0, 0.02) 0px 0.8px 2.925px,
+      rgba(0, 0, 0, 0.01) 0px 0.175px 1.04062px;
+  }
+
+  .anchor-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--color-text-primary);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.33;
+    text-decoration: none;
+    transition:
+      background 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .anchor-pill:hover {
+    background: rgba(0, 0, 0, 0.08);
+    transform: scale(1.05);
+  }
+
+  .anchor-pill:active {
+    transform: scale(0.9);
+  }
+
+  .anchor-pill--muted {
+    background: transparent;
+    color: var(--color-text-secondary);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .anchor-pill--muted:hover {
+    background: rgba(0, 0, 0, 0.03);
+    color: var(--color-text-primary);
+  }
+
+  .scroll-arrow {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  .arrow-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.12);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .arrow-line::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 30%;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 50%,
+      transparent 100%
+    );
+    transform: translateX(-100%);
+    animation: arrow-shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes arrow-shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    65% {
+      transform: translateX(340%);
+    }
+    100% {
+      transform: translateX(340%);
+    }
+  }
+
+  .arrow-tip {
+    width: 0;
+    height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 7px solid rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+  }
+
+  .section-heading {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: normal;
+    color: var(--color-text-primary);
+    font-feature-settings: "lnum", "locl";
+  }
+
+  .card {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.2s ease;
+  }
+
+  .card:hover {
+    box-shadow:
+      rgba(0, 0, 0, 0.06) 0px 6px 24px,
+      rgba(0, 0, 0, 0.04) 0px 3px 10px,
+      rgba(0, 0, 0, 0.03) 0px 1px 4px,
+      rgba(0, 0, 0, 0.015) 0px 0.2px 1.5px;
+  }
+
+  .goal-item {
+    display: flex;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-text-primary);
+  }
+
+  .goal-item::before {
+    content: "—";
+    color: var(--color-blue);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .sub-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .sub-list li {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.43;
+    color: var(--color-text-secondary);
+    padding-left: 12px;
+    position: relative;
+  }
+
+  .sub-list li::before {
+    content: "·";
+    position: absolute;
+    left: 0;
+    color: var(--color-text-muted);
+  }
+
+  .social-name {
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--color-blue);
+    text-decoration: none;
+    margin-bottom: 4px;
+    transition: color 0.15s ease;
+  }
+
+  .social-name:hover {
+    color: var(--color-blue-hover);
+    text-decoration: underline;
+  }
+
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 4px;
+    background: var(--color-blue);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.33;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition:
+      background 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .contact-btn:hover {
+    background: var(--color-blue-hover);
+  }
+
+  .contact-btn:active {
+    transform: scale(0.9);
+  }
+
+  #scroll-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      rgba(0, 0, 0, 0.08) 0px 4px 16px,
+      rgba(0, 0, 0, 0.04) 0px 1px 4px;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      background 0.15s ease,
+      color 0.15s ease;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 100;
+  }
+
+  #scroll-top.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  #scroll-top:hover {
+    background: rgba(255, 255, 255, 1);
+    color: var(--color-text-primary);
+  }
+
+  #scroll-top:active {
+    transform: scale(0.9);
   }
 </style>

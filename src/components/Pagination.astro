@@ -5,10 +5,10 @@ export type Props = {
   base?: string;
 };
 
-const { page, pageCount, base } = Astro.props;
+const { page, pageCount, base = "/blog" } = Astro.props;
 
-function getPageUrl(page: number, base = ""): string {
-  return base + (page === 1 ? "/" : `/blog/pages/${page}/`);
+function getPageUrl(page: number, base: string): string {
+  return page === 1 ? `${base}/` : `${base}/pages/${page}/`;
 }
 
 // https://gist.github.com/kottenator/9d936eb3e4e3c3e02598

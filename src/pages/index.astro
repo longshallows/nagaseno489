@@ -1,8 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { listPosts } from "../notion";
+import { client } from "../notion";
 
-const { database } = await listPosts(1);
+const database = await client.getDatabase();
 ---
 
 <Layout>

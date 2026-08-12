@@ -12,9 +12,6 @@ const { database, totalPages, currentPage, posts } = await listPosts(1);
   <main class="py-12 lg:py-20">
     <article class="mx-auto max-w-6xl px-3">
       <header class="mb-6 text-center">
-        <h1 class:list={["title mb-4 text-xl", config.index?.titleClasses]}>
-          余白
-        </h1>
         <p class="mx-auto max-w-xl">仕事、趣味、日常、その他の記録です。</p>
       </header>
       <PostList posts={posts} />

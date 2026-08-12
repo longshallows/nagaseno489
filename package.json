@@ -17,7 +17,12 @@
     "lint": "eslint . --fix",
     "format": "prettier . --write",
     "check": "prettier . --check",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*": "prettier --write --ignore-unknown",
+    "*.{js,jsx,ts,tsx,astro}": "eslint --fix"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.18",
@@ -42,6 +47,8 @@
     "eslint": "^9.39.1",
     "eslint-config-reearth": "^0.3.8",
     "eslint-plugin-astro": "^1.5.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
     "prettier": "^3.6.2",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-tailwindcss": "^0.7.2",

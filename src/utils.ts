@@ -23,7 +23,7 @@ export function getUrl(p: string, base?: string | URL): string {
   }
 
   if ((!p || p === "/") && BASE_PATH) {
-    return path.join(BASE_PATH, "") + "/";
+    return path.posix.join(BASE_PATH, "") + "/";
   }
 
   // extension is not included, add slash
@@ -31,7 +31,7 @@ export function getUrl(p: string, base?: string | URL): string {
     p += "/";
   }
 
-  return path.join(BASE_PATH, p);
+  return path.posix.join(BASE_PATH, p);
 }
 
 export function formatPostDate(date: string): string {

@@ -13,11 +13,11 @@ const { title } = Astro.props;
 
 <nav class:list={[config.nav?.classes]}>
   <div
-    class="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between h-16"
+    class="mx-auto flex h-16 max-w-5xl items-center justify-between px-6 py-3"
   >
     <a
       href={getUrl("/")}
-      class:list={["text-2xl title", config.nav?.titleClasses]}
+      class:list={["title text-2xl", config.nav?.titleClasses]}
       ><div class="flex items-center gap-1">
         <img src="/favicon.ico" alt="ナガセイラスト" width="32" height="32" />
         {title}

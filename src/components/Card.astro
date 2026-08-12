@@ -13,15 +13,15 @@ const { href, title, body, image, date: date } = Astro.props;
 <div class="col-span-1">
   <a
     href={href}
-    class="transition-all duration-75 ease-in-out h-full block relative top-0 hover:-top-2 shadow-lg hover:shadow-xl bg-white rounded-xl overflow-hidden"
+    class="relative top-0 block h-full overflow-hidden rounded-xl bg-white shadow-lg transition-all duration-75 ease-in-out hover:-top-2 hover:shadow-xl"
   >
     {image && <img src={image} alt={title} class="aspect-video object-cover" />}
-    <div class="py-6 px-8">
-      {date && <p class="text-xs text-gray-600 mb-2">{date}</p>}
-      <h2 class="font-bold text-2xl leading-tight">
+    <div class="px-8 py-6">
+      {date && <p class="mb-2 text-xs text-gray-600">{date}</p>}
+      <h2 class="text-2xl leading-tight font-bold">
         {title}
       </h2>
-      <p class="text-xs text-gray-600 mt-4">
+      <p class="mt-4 text-xs text-gray-600">
         {body}
       </p>
     </div>
